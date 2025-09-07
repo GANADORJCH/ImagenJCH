@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ImageJCH - Generador de Imágenes IA (Leonardo.ai)</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #1e1e1e; /* Fondo oscuro por defecto */
+      color: #e0e0e0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    body.light-theme {
+      background: #f4f4f9;
+      color: #333;
+    }
+    header {
+      background: #282828;
+      color: white;
+      width: 100%;
+      padding: 15px 0;
+      text-align: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+    body.light-theme header {
+      background: #1a73e8;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.8em;
+    }
+    .theme-toggle {
+      background: none;
+      border: 1px solid #555;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      color: #e0e0e0;
+      font-size: 1.2em;
+      line-height: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    body.light-theme .theme-toggle {
+      border-color: #ccc;
+      color: #333;
+    }
+    .theme-toggle:hover {
+      background: #444;
+    }
+    body.light-theme .theme-toggle:hover {
+      background: #e0e0e0;
+    }
+    main {
+      width: 90%;
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 25px;
+      background: #282828;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.light-theme main {
+      background: white;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+    h2 {
+      color: #1a73e8;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .input-section {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    textarea {
+      width: calc(100% - 24px);
+      max-width: 100%;
+      height: 120px;
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #555;
+      background: #333;
+      color: #e0e0e0;
+      font-size: 1em;
+      box-sizing: border-box;
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+    body.light-theme textarea {
+      border: 1px solid #ccc;
+      background: #fff;
+      color: #333;
+    }
+    textarea:focus {
+      border-color: #1a73e8;
+      outline: none;
+    }
+    button {
+      background: #1a73e8;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1.1em;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    button:hover {
+      background: #0f59c7;
+      transform: translateY(-2px);
+    }
+    #output {
+      margin-top: 30px;
+      text-align: center;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    #output img {
+      max-width: 100%;
+      height: auto;
+      margin-top: 20px;
+      border: 2px solid #555;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    body.light-theme #output img {
+      border-color: #ccc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .message {
+      padding: 10px 20px;
+      background: #3a3a3a;
+      border-radius: 8px;
+      color: #e0e0e0;
+      font-size: 1em;
+      margin-top: 15px;
+    }
+    body.light-theme .message {
+      background: #e0e0e0;
+      color: #333;
+    }
+    #downloadBtn {
+      display: none; /* Se muestra con JS */
+      margin-top: 15px;
+      background: #28a745;
+    }
+    #downloadBtn:hover {
+      background: #218838;
+    }
+    .guide-section {
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 1px solid #444;
+      text-align: left;
+    }
+    body.light-theme .guide-section {
+      border-top: 1px solid #eee;
+    }
+    .guide-section h3 {
+      color: #1a73e8;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .guide-section p, .guide-section ul {
+      line-height: 1.6;
+      font-size: 0.95em;
+      margin-bottom: 10px;
+    }
+    .guide-section ul {
+      list-style-type: disc;
+      margin-left: 25px;
+    }
+    .guide-section li {
+      margin-bottom: 8px;
+    }
+    footer {
+      margin-top: 50px;
+      padding: 20px;
+      width: 100%;
+      text-align: center;
+      color: #888;
+      font-size: 0.85em;
+    }
+    @media (max-width: 768px) {
+      main {
+        margin: 20px auto;
+        padding: 15px;
+      }
+      h1 {
+        font-size: 1.5em;
+      }
+      h2 {
+        font-size: 1.4em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>ImageJCH</h1>
+    <button id="themeToggle" class="theme-toggle">☀️</button>
+  </header>
+  <main>
+    <h2>Genera Imágenes con IA (Leonardo.ai)</h2>
+    <div class="input-section">
+      <textarea id="prompt" placeholder="Describe la imagen que quieres generar. Ejemplo: 'Un astronauta flotando en el espacio con un paisaje de marte de fondo, estilo realista, 4k'"></textarea><br>
+      <button onclick="generateImage()">Generar Imagen</button>
+    </div>
+
+    <div id="output">
+      <!-- Aquí se mostrarán los mensajes de estado y la imagen generada -->
+    </div>
+
+    <button id="downloadBtn" style="display: none;">Descargar Imagen</button>
+
+    <div class="guide-section">
+      <h3>Guía de Uso Rápido de ImageJCH</h3>
+      <p>Bienvenido a tu generador de imágenes con Inteligencia Artificial. Aquí te explicamos cómo sacarle el máximo provecho:</p>
+      <ul>
+        <li><strong>Escribe tu Prompt:</strong> En el cuadro de texto superior, describe detalladamente la imagen que deseas. Cuanto más específico seas, mejor será el resultado.</li>
+        <li><strong>Ejemplos de Prompts:</strong>
+          <ul>
+            <li>"Un gato siamés con gafas de sol, bebiendo un batido en una playa tropical al atardecer, estilo caricatura, colores vivos."</li>
+            <li>"Ciudad futurista iluminada por neones, coches voladores, vista aérea, estilo cyberpunk, noche estrellada."</li>
+            <li>"Retrato de una mujer anciana sonriendo, arrugas detalladas, luz suave, estilo fotorealista en blanco y negro."</li>
+          </ul>
+        </li>
+        <li><strong>Generar y Esperar:</strong> Haz clic en el botón "Generar Imagen" y espera unos segundos. La IA de Leonardo.ai procesará tu solicitud.</li>
+        <li><strong>Descargar:</strong> Una vez que la imagen aparezca, verás un botón "Descargar Imagen" para guardarla en tu dispositivo.</li>
+        <li><strong>Temas Claro/Oscuro:</strong> Usa el botón ☀️/🌙 en la esquina superior derecha para cambiar entre el tema oscuro y claro a tu gusto.</li>
+      </ul>
+      <p>Recuerda que tienes **150 tokens gratuitos diarios** en Leonardo.ai que se renuevan cada 24 horas. ¡Disfruta creando!</p>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2024 ImageJCH. Impulsado por Leonardo.ai</p>
+  </footer>
+
+  <script>
+    let currentImageUrl = null; // Para guardar la URL de la última imagen generada
+
+    // Función para alternar el tema claro/oscuro
+    document.getElementById('themeToggle').addEventListener('click', () => {
+      document.body.classList.toggle('light-theme');
+      const isLightTheme = document.body.classList.contains('light-theme');
+      document.getElementById('themeToggle').textContent = isLightTheme ? '🌙' : '☀️';
+    });
+
+    async function generateImage() {
+      const prompt = document.getElementById('prompt').value.trim();
+      const output = document.getElementById('output');
+      const downloadBtn = document.getElementById('downloadBtn');
+      downloadBtn.style.display = 'none'; // Ocultar el botón de descarga al iniciar
+      currentImageUrl = null;
+
+      if (!prompt) {
+        output.innerHTML = '<p class="message">Por favor, escribe un prompt para generar la imagen.</p>';
+        return;
+      }
+
+      output.innerHTML = '<p class="message">Generando imagen... esto puede tardar unos segundos.</p>';
+
+      // --- IMPORTANTE: Aquí necesitas un backend (server.js) para hacer la llamada a Leonardo.ai ---
+      // El frontend NO debe tener la API KEY directamente por seguridad.
+      // Este fetch llamará a tu backend /api/generate que a su vez llama a Leonardo.ai
+      try {
+        const response = await fetch('/api/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: prompt, modelId: '6bef9f1b-29cb-40c7-b9c3-37dce2e617cd' }) // '6bef9f1b-29cb-40c7-b9c3-37dce2e617cd' es un buen modelo general en Leonardo.ai
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.image) {
+          output.innerHTML = ''; // Limpiar mensajes anteriores
+          const img = document.createElement('img');
+          img.src = data.image;
+          img.alt = prompt;
+          output.appendChild(img);
+
+          currentImageUrl = data.image; // Guardar la URL para descargar
+          downloadBtn.style.display = 'block'; // Mostrar botón de descarga
+
+        } else {
+          let errorMessage = 'Error desconocido al generar la imagen.';
+          if (data.error) {
+            errorMessage = 'Error: ' + data.error;
+          } else if (data.detail) {
+            errorMessage = 'Error del proveedor: ' + data.detail;
+          }
+          output.innerHTML = `<p class="message">${errorMessage}</p>`;
+          console.error('Error de la API:', data);
+        }
+      } catch (error) {
+        output.innerHTML = '<p class="message">Error de conexión con el servidor. Asegúrate de que el backend esté funcionando.</p>';
+        console.error('Error en fetch:', error);
+      }
+    }
+
+    // Función para descargar la imagen
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      if (currentImageUrl) {
+        const a = document.createElement('a');
+        a.href = currentImageUrl;
+        a.download = 'imagen_generada.png'; // Nombre del archivo al descargar
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+    });
+  </script>
+</body>
+</html>
